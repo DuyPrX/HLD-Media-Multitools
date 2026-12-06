@@ -1,0 +1,27 @@
+# Binary & build artifacts
+bin/
+build/
+dist/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.tmp
+*.log
+
+# Downloaded media test files
+*.mp4
+*.mkv
+*.webm
+*.mp3
+*.m4a
+*.wav
+*.flac
+*.opus
+*.srt
+*.vtt
+
+# Environments
+.venv/
+venv/
+.env
