@@ -959,7 +959,7 @@ class AdvancedDownloaderApp(ctk.CTk):
 
         self.entry_url = ctk.CTkEntry(
             self.frame_top,
-            placeholder_text="Dán đường dẫn video hoặc playlist vào đây...",
+            placeholder_text="Dán link YouTube, Facebook, TikTok, Instagram, Bilibili, SoundCloud... (1.000+ web)",
             height=36,
         )
         self.entry_url.pack(side="left", fill="x", expand=True, padx=(10, 8), pady=10)
@@ -1020,7 +1020,7 @@ class AdvancedDownloaderApp(ctk.CTk):
 
         self.lbl_media_info = ctk.CTkLabel(
             self,
-            text="Chưa có dữ liệu media",
+            text="Hỗ trợ YouTube, Facebook, TikTok, Instagram, X, Twitch, Bilibili, SoundCloud & 1.000+ web — bấm 'Hướng dẫn' để xem chi tiết",
             text_color="gray",
             anchor="w",
             font=ctk.CTkFont(size=12),
@@ -1657,16 +1657,16 @@ class AdvancedDownloaderApp(ctk.CTk):
         dialog = ctk.CTkToplevel(self)
         self.help_dialog = dialog
         dialog.title(f"Hướng dẫn sử dụng — {APP_DISPLAY_NAME}")
-        dialog.geometry("700x550")
-        dialog.minsize(620, 480)
+        dialog.geometry("740x560")
+        dialog.minsize(680, 500)
         dialog.transient(self)
         self._apply_window_icon(dialog)
         dialog.after(250, lambda d=dialog: self._apply_window_icon(d))
 
         self.update_idletasks()
-        x = self.winfo_rootx() + max((self.winfo_width() - 700) // 2, 0)
-        y = self.winfo_rooty() + max((self.winfo_height() - 550) // 2, 0)
-        dialog.geometry(f"700x550+{x}+{y}")
+        x = self.winfo_rootx() + max((self.winfo_width() - 740) // 2, 0)
+        y = self.winfo_rooty() + max((self.winfo_height() - 560) // 2, 0)
+        dialog.geometry(f"740x560+{x}+{y}")
 
         lbl_title = ctk.CTkLabel(
             dialog,
@@ -1682,7 +1682,7 @@ class AdvancedDownloaderApp(ctk.CTk):
             (
                 "Bắt đầu nhanh",
                 "1. TẢI VIDEO / AUDIO ĐƠN LẺ\n"
-                "• Dán đường dẫn (YouTube, TikTok, Facebook, v.v.) vào ô nhập link phía trên.\n"
+                "• Dán đường dẫn (YouTube, Facebook, TikTok, Instagram, Bilibili, SoundCloud, v.v.) vào ô nhập link phía trên.\n"
                 "• Bấm 'Kiểm tra Info' để xem nhanh tiêu đề, tên kênh, thời lượng và số lượng video.\n"
                 "• Chọn thư mục lưu bằng nút 'Thư mục lưu...' (mặc định là thư mục Downloads).\n"
                 "• Bấm 'Bắt đầu Tải về' để thực hiện.\n\n"
@@ -1694,7 +1694,29 @@ class AdvancedDownloaderApp(ctk.CTk):
                 "• Khi đang tải hoặc đang chuyển đổi video sang audio, bấm nút 'Dừng / Hủy' màu đỏ ở góc dưới bên phải để ngắt ngay cả tiến trình yt-dlp và FFmpeg.",
             ),
             (
-                "Định dạng & Cắt đoạn",
+                "Web hỗ trợ",
+                "Nhờ sử dụng nhân yt-dlp mới nhất (hơn 1.750 extractor), ứng dụng hỗ trợ tải từ hơn 1.000+ website và nền tảng:\n\n"
+                "1. MẠNG XÃ HỘI & VIDEO NGẮN\n"
+                "• YouTube (Video, Shorts, Playlist, Livestream, Kênh)\n"
+                "• Facebook (Video, Watch, Reels), TikTok, Douyin\n"
+                "• Instagram (Reels, Post, Stories), X (Twitter), Threads\n"
+                "• Reddit, Pinterest, LinkedIn, Bluesky\n\n"
+                "2. VIDEO & LIVESTREAM\n"
+                "• Twitch (Livestream, VOD, Clip), Bilibili, Vimeo, Dailymotion\n"
+                "• Kick, Rumble, Odysee, Niconico, VK, OK.ru\n\n"
+                "3. ÂM THANH & PODCAST\n"
+                "• SoundCloud, Bandcamp, Mixcloud, Audiomack, Apple Podcasts\n\n"
+                "4. HỌC TẬP, LƯU TRỮ & TRANG WEB KHÁC\n"
+                "• TED, Khan Academy, Udemy / Coursera (khi đã đăng nhập qua Cookie)\n"
+                "• Loom, Google Drive (link chia sẻ công khai), Dropbox\n"
+                "• Generic Extractor: Tự động bắt luồng video/audio (.m3u8 HLS, .mpd DASH, .mp4) nhúng trên nhiều trang báo/blog không khóa DRM.\n\n"
+                "5. LƯU Ý QUAN TRỌNG\n"
+                "• Nội dung riêng tư / nhóm kín / giới hạn độ tuổi: cần chọn Cookie trình duyệt hoặc file cookies.txt trong tab 'Nâng cao & Cập nhật'.\n"
+                "• KHÔNG hỗ trợ các nền tảng mã hóa bản quyền DRM (Netflix, Disney+, Spotify, FPT Play, VieON, phim trả phí...).\n"
+                "• Bấm nút 'Danh sách 1.000+ web' bên dưới để xem đầy đủ toàn bộ trang được hỗ trợ.",
+            ),
+            (
+                "Định dạng & Cắt",
                 "1. KIỂU TẢI & ĐỘ PHÂN GIẢI\n"
                 "• Video + Audio: Tải hình và tiếng tốt nhất theo mức phân giải tối đa (Best, 4K, 2K, 1080p, 720p, ...) rồi ghép vào MP4 / MKV / WebM.\n"
                 "• Chỉ Audio (Tách nhạc): Tách riêng âm thanh sang MP3, M4A, FLAC, WAV hoặc Opus với mức Bitrate tùy chọn.\n\n"
@@ -1708,7 +1730,7 @@ class AdvancedDownloaderApp(ctk.CTk):
                 "• Bật 'Tải Livestream từ đầu' nếu muốn ghi lại buổi phát trực tiếp từ phút đầu tiên.",
             ),
             (
-                "Phụ đề, Quảng cáo & Audio",
+                "Phụ đề & Audio",
                 "1. PHỤ ĐỀ (SUBTITLES)\n"
                 "• 'Tải phụ đề (Thủ công)': Lấy phụ đề do chủ kênh tự tải lên.\n"
                 "• 'Bao gồm phụ đề tự động của YouTube': Lấy thêm phụ đề do YouTube tự tạo.\n"
@@ -1720,7 +1742,7 @@ class AdvancedDownloaderApp(ctk.CTk):
                 "• Cho phép chọn nhiều file video có sẵn trên máy để chuyển đổi hàng loạt sang MP3 / M4A / FLAC / WAV / Opus bằng FFmpeg mà không cần mạng.",
             ),
             (
-                "Cookie, Mạng & Cập nhật",
+                "Mạng & Khắc phục",
                 "1. COOKIE & XÁC THỰC\n"
                 "• Dùng 'Cookie từ trình duyệt' hoặc chọn trực tiếp file 'cookies.txt' (định dạng Netscape).\n"
                 "• Khuyên dùng file cookies.txt nếu trình duyệt Chrome/Edge bản mới bật mã hóa khiến app không đọc trực tiếp được cookie (cần thiết cho video riêng tư hoặc giới hạn độ tuổi).\n\n"
@@ -1729,9 +1751,13 @@ class AdvancedDownloaderApp(ctk.CTk):
                 "• Đa luồng mảnh (-N): Chọn 4–8 để tăng tốc rõ rệt khi tải luồng HLS/DASH.\n"
                 "• Chống tải trùng: Lưu ID các video đã tải để lần sau chạy lại playlist/kênh sẽ tự bỏ qua video cũ.\n"
                 "• Mẫu đặt tên file: Hỗ trợ đánh số thứ tự playlist, thêm ngày đăng, hoặc gom vào thư mục theo kênh/playlist.\n\n"
-                "3. TỰ ĐỘNG CẬP NHẬT & DỮ LIỆU\n"
+                "3. XỬ LÝ NHANH LỖI THƯỜNG GẶP\n"
+                "• YouTube báo 'This video is not available' / lỗi định dạng: Vào tab 'Nâng cao & Cập nhật' bấm 'Kiểm tra & Cập nhật' để nâng yt-dlp.exe lên bản mới nhất.\n"
+                "• Lỗi không đọc được cookie Chrome/Edge: Xuất file cookies.txt từ tiện ích trình duyệt và chọn vào mục 'File cookies.txt'.\n"
+                "• Video tải về không mở được / mất tiếng trên iPhone, Premiere: Bật 'Chế độ tương thích cao (H.264 + AAC)'.\n"
+                "• Cần chẩn đoán chi tiết: Kiểm tra log đầy đủ ở tab 'Nhật ký (Log)'.\n\n"
+                "4. TỰ ĐỘNG CẬP NHẬT & DỮ LIỆU\n"
                 f"• Mọi công cụ nền (yt-dlp.exe, ffmpeg.exe, cấu hình) lưu tại: %LOCALAPPDATA%\\{APP_NAME}\n"
-                "• Khi khởi chạy có mạng, app tự kiểm tra và cập nhật yt-dlp.exe (có thể bật/tắt trong tab Nâng cao & Cập nhật).\n"
                 f"• Bản thân ứng dụng tự kiểm tra bản mới qua GitHub: {APP_GITHUB_REPO}",
             ),
         ]
@@ -1754,6 +1780,18 @@ class AdvancedDownloaderApp(ctk.CTk):
             text_color=("#1f538d", "#60a5fa"),
             hover_color=("#e5e7eb", "#1f2937"),
             command=lambda: webbrowser.open(f"https://github.com/{APP_GITHUB_REPO}"),
+        ).pack(side="left", padx=(0, 8))
+
+        ctk.CTkButton(
+            bottom_bar,
+            text="Danh sách 1.000+ web",
+            fg_color="transparent",
+            border_width=1,
+            text_color=("#0f766e", "#2dd4bf"),
+            hover_color=("#e5e7eb", "#1f2937"),
+            command=lambda: webbrowser.open(
+                "https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md"
+            ),
         ).pack(side="left")
 
         ctk.CTkButton(

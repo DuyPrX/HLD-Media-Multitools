@@ -26,7 +26,24 @@
 - **Tự động cập nhật thông minh (không cần chia sẻ lại file)**:
   - Tự kiểm tra & cập nhật `yt-dlp.exe` từ GitHub Releases kèm xác thực **SHA-256** (dùng ngay không cần khởi động lại app).
   - Tự kiểm tra & cập nhật chính **HLD Media Multitools** qua [GitHub Releases](https://github.com/DuyPrX/HLD-Media-Multitools/releases) kèm Release Notes và thay thế tự động an toàn.
-- **Hướng dẫn tích hợp ngay trong App**: Nút **Hướng dẫn** giúp người dùng tra cứu nhanh toàn bộ chức năng.
+- **Hướng dẫn tích hợp ngay trong App**: Nút **Hướng dẫn** giúp người dùng tra cứu nhanh toàn bộ chức năng, mẹo xử lý lỗi và danh sách nền tảng được hỗ trợ.
+
+---
+
+## Các nền tảng & Website được hỗ trợ (1.000+ web)
+
+Nhờ sử dụng nhân `yt-dlp` (hơn 1.750 extractor), **HLD Media Multitools** hỗ trợ tải video/audio từ hơn 1.000+ website:
+
+- **Mạng xã hội & Video ngắn**: YouTube (Video, Shorts, Playlist, Livestream), Facebook (Video, Watch, Reels), TikTok, Douyin, Instagram (Reels, Post, Stories), X (Twitter), Threads, Reddit, Pinterest, LinkedIn, Bluesky.
+- **Video & Livestream**: Twitch (Livestream, VOD, Clip), Bilibili, Vimeo, Dailymotion, Kick, Rumble, Odysee, Niconico, VK, OK.ru.
+- **Âm thanh & Podcast**: SoundCloud, Bandcamp, Mixcloud, Audiomack, Apple Podcasts.
+- **Học tập & Lưu trữ**: TED, Khan Academy, Udemy / Coursera *(khi đăng nhập qua Cookie)*, Loom, Google Drive *(link chia sẻ công khai)*, Dropbox.
+- **Generic Extractor**: Tự động nhận diện luồng `.m3u8` (HLS), `.mpd` (DASH), `.mp4` nhúng trên nhiều trang báo/blog không khóa DRM.
+
+> **Lưu ý:**
+> - Nội dung riêng tư, nhóm kín hoặc giới hạn độ tuổi cần chọn **Cookie trình duyệt** hoặc file **`cookies.txt`** trong tab *Nâng cao & Cập nhật*.
+> - Không hỗ trợ tải các dịch vụ bảo vệ bản quyền **DRM** (Netflix, Disney+, Spotify, FPT Play, VieON...).
+> - Xem danh sách đầy đủ tất cả website được hỗ trợ tại: [yt-dlp Supported Sites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md).
 
 ---
 
